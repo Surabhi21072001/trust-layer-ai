@@ -1,0 +1,29 @@
+{
+  "name": "live-prompt-trust-engine",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "face-api.js": "^0.22.2",
+    "next": "14.2.3",
+    "openai": "^6.33.0",
+    "react": "^18",
+    "react-dom": "^18"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "@vitejs/plugin-react": "^4",
+    "fast-check": "^3.19.0",
+    "jsdom": "^29.0.1",
+    "typescript": "^5",
+    "vitest": "^1.6.0"
+  }
+}

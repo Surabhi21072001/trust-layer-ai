@@ -1,0 +1,67 @@
+/* Highlight classes for PromptInput overlay marks */
+
+/* Red — API keys, emails, phone numbers, credit cards */
+.highlight-api-key,
+.highlight-email,
+.highlight-phone,
+.highlight-credit-card {
+  background-color: rgba(239, 68, 68, 0.35);
+  border-radius: 2px;
+  color: inherit;
+}
+
+/* Orange — password/secret keywords */
+.highlight-keyword {
+  background-color: rgba(249, 115, 22, 0.35);
+  border-radius: 2px;
+  color: inherit;
+}
+
+/* Yellow — identity findings */
+.highlight-identity {
+  background-color: rgba(234, 179, 8, 0.45);
+  border-radius: 2px;
+  color: inherit;
+}
+
+/* Purple — credentials: passwords, tokens, private keys */
+.highlight-password,
+.highlight-token,
+.highlight-private-key {
+  background-color: rgba(168, 85, 247, 0.4);
+  border-radius: 2px;
+  color: inherit;
+}
+
+/* Teal — system/dev data: env vars, file paths */
+.highlight-env-var,
+.highlight-file-path {
+  background-color: rgba(20, 184, 166, 0.35);
+  border-radius: 2px;
+  color: inherit;
+}
+
+/* Blue — confidential content markers */
+.highlight-confidential {
+  background-color: rgba(59, 130, 246, 0.35);
+  border-radius: 2px;
+  color: inherit;
+}
+
+/* Tooltip shown on mark hover */
+.prompt-tooltip {
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  max-width: 240px;
+}
+
+/* Event-capture overlay marks must be transparent but hoverable */
+.prompt-overlay-events mark {
+  background: transparent;
+  color: transparent;
+  cursor: default;
+}
