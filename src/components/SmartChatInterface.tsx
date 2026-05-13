@@ -68,7 +68,7 @@ export function SmartChatInterface() {
   const nextId = useRef(1);
 
   const activeConv = conversations.find(c => c.id === activeId) ?? conversations[0];
-  const result = analyzePrompt(prompt);
+  const analysis = analyzePrompt(prompt);
 
   // ── helpers ──────────────────────────────────────────────────────────────
 
@@ -405,7 +405,7 @@ export function SmartChatInterface() {
 
         <InputArea
           prompt={prompt}
-          findings={result.findings}
+          analysis={analysis}
           selectedModel={selectedModel}
           copyStatus={copyStatus}
           onChange={handleChange}

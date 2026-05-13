@@ -40,4 +40,6 @@ export interface AnalysisResult {
   cleanPrompt: string;
   /** Human-readable summary of detected issues */
   explanation: string;
+  /** Suggestions for safer prompt phrasing or sanitization */
+  repairSuggestions: string[];
 }

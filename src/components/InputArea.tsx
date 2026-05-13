@@ -1,12 +1,12 @@
 import React, { useCallback } from 'react';
-import type { Finding } from '../lib/trust-engine/types';
+import type { AnalysisResult, Finding } from '../lib/trust-engine/types';
 import type { ModelOption } from '../lib/auto-router';
 import { PromptInput } from './PromptInput';
 import { ModelSelector } from './ModelSelector';
 
 interface InputAreaProps {
   prompt: string;
-  findings: Finding[];
+  analysis?: AnalysisResult;
   selectedModel: ModelOption;
   copyStatus: 'idle' | 'copied' | 'failed';
   onChange: (text: string) => void;
@@ -23,7 +23,7 @@ const COPY_LABELS: Record<InputAreaProps['copyStatus'], string> = {
 
 export function InputArea({
   prompt,
-  findings,
+  analysis,
   selectedModel,
   copyStatus,
   onChange,
@@ -31,6 +31,16 @@ export function InputArea({
   onSend,
   onCopy,
 }: InputAreaProps) {
+  const safeAnalysis = analysis ?? {
+    findings: [] as Finding[],
+    riskScore: 100,
+    riskBand: 'Low' as const,
+    cleanPrompt: prompt,
+    explanation: 'This prompt appears safe.',
+    repairSuggestions: [] as string[],
+  };
+
+  const { findings, riskBand, explanation, repairSuggestions } = safeAnalysis;
   const isEmpty = prompt.trim() === '';
 
   const handleKeyDown = useCallback(
@@ -48,7 +58,7 @@ export function InputArea({
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '0.5rem',
+        gap: '0.75rem',
         padding: '0.75rem',
         borderTop: '1px solid #333',
         background: '#1a1a1a',
@@ -62,6 +72,86 @@ export function InputArea({
           onChange={onChange}
           onReplace={onChange}
         />
+      </div>
+
+      <div
+        style={{
+          display: 'grid',
+          gap: '0.5rem',
+          color: '#ddd',
+          fontSize: '0.85rem',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            gap: '0.5rem',
+          }}
+        >
+          <span
+            style={{
+              padding: '0.25rem 0.6rem',
+              borderRadius: 9999,
+              fontWeight: 700,
+              fontSize: '0.75rem',
+              background:
+                riskBand === 'High'
+                  ? '#b91c1c'
+                  : riskBand === 'Medium'
+                  ? '#f59e0b'
+                  : '#16a34a',
+              color: '#fff',
+            }}
+          >
+            {riskBand} risk
+          </span>
+          <span style={{ color: '#aaa', lineHeight: 1.4 }}>{explanation}</span>
+        </div>
+
+        {repairSuggestions.length > 0 && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+            <span style={{ color: '#aaa', fontWeight: 600, fontSize: '0.78rem' }}>
+              Repair suggestions
+            </span>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+              {repairSuggestions.map((suggestion, index) => (
+                <div
+                  key={index}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    background: '#111',
+                    border: '1px solid #333',
+                    borderRadius: 10,
+                    padding: '0.65rem 0.75rem',
+                    gap: '0.75rem',
+                  }}
+                >
+                  <span style={{ color: '#e5e7eb', fontSize: '0.88rem', flex: 1 }}>
+                    {suggestion}
+                  </span>
+                  <button
+                    onClick={() => onChange(suggestion)}
+                    style={{
+                      background: '#2563eb',
+                      color: '#fff',
+                      border: 'none',
+                      borderRadius: '0.35rem',
+                      padding: '0.35rem 0.7rem',
+                      fontSize: '0.78rem',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Apply
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Toolbar row */}

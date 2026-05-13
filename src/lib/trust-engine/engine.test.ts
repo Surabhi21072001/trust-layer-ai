@@ -37,6 +37,7 @@ describe('analyzePrompt', () => {
     expect(result.riskScore).toBe(80); // 100 - 20
     expect(result.riskBand).toBe('Low');
     expect(result.cleanPrompt).toContain('[REDACTED EMAIL]');
+    expect(result.repairSuggestions.some(s => s.includes('[REDACTED EMAIL]'))).toBe(true);
   });
 
   it('detects a phone number and reduces risk score', () => {
